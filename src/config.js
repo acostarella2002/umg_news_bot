@@ -13,7 +13,7 @@ export const config = {
   dataDir: process.env.DATA_DIR || './data', // SQLite DB and WhatsApp session live here
   port: readPositiveInt('PORT', 8080), // HTTP port for the RSS server
   baseUrl: (process.env.BASE_URL || 'http://localhost:8080').replace(/\/+$/, ''), // public URL used inside feeds
-  pollMinutes: readPositiveInt('POLL_MINUTES', 15), // how often notice boards are checked
+  pollMinutes: readPositiveInt('POLL_MINUTES', 2), // how often notice boards are checked
   waEnabled: process.env.WA_ENABLED !== 'false', // allows running RSS-only without WhatsApp
   waPairingNumber: (process.env.WA_PAIRING_NUMBER || '').replace(/\D/g, ''), // the BOT's own number, digits only
   sendMinDelayS: readPositiveInt('SEND_MIN_DELAY_S', 8), // minimum random pause between WhatsApp messages

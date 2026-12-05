@@ -26,7 +26,7 @@ A project by **Primavera Studentesca UMG**.
 
 ## Features
 
-- **Automatic board reading.** Every 5 minutes the bot reads the notice page of each degree course:
+- **Automatic board reading.** Every 2 minutes the bot reads the notice page of each degree course:
   - `medicina.unicz.it/corso_studio/*/avvisi`
   - `sfn.unicz.it/corso_studio/*/avvisi`
   - `diges.unicz.it/corso_studio/*/avvisi`
@@ -44,7 +44,7 @@ The service is a single Node.js process running four independent activities, whi
 
 | Activity       | What it does                                                                           |
 | -------------- | -------------------------------------------------------------------------------------- |
-| **Poller**     | Every 5 minutes downloads the boards, detects new notices and fetches their full text. |
+| **Poller**     | Every 2 minutes downloads the boards, detects new notices and fetches their full text. |
 | **RSS server** | Serves the feeds and the service status on port 8080, read-only.                       |
 | **Sender**     | Empties the WhatsApp message queue at a slow, human-like pace.                         |
 | **Commands**   | Runs the commands the owner writes in the "Message yourself" chat.                     |
@@ -87,7 +87,7 @@ The configuration lives in the server's `.env` file, created by copying `.env.ex
 | -------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `BASE_URL`           | `http://localhost:8080` | Public address of the server, used in feed links. On the server: `http://<server-IP>:8080`.                                                                               |
 | `PORT`               | `8080`                  | HTTP port inside the container.                                                                                                                                           |
-| `POLL_MINUTES`       | `5`                     | Minutes between two board checks.                                                                                                                                         |
+| `POLL_MINUTES`       | `2`                     | Minutes between two board checks.                                                                                                                                         |
 | `WA_ENABLED`         | `false`                 | `false` runs the RSS feeds only (for tests on the PC). On the server: `true`.                                                                                             |
 | `WA_PAIRING_NUMBER`  | `39xxxxxxxxxx`          | Number of the bot's WhatsApp Business account, digits only with country code (`39…`). Set: link with an 8-character code. **Empty: link by scanning a QR** (recommended). |
 | `SEND_MIN_DELAY_S`   | `8`                     | Minimum pause between two messages, in seconds.                                                                                                                           |
